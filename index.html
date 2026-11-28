@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Hisaab Bol - હિસાબ બોલ | તમારી દુકાનનો પોતાનો હિસાબી મિત્ર</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📒</text></svg>">
+  
+  <!-- Google Fonts: Noto Sans Gujarati, Plus Jakarta Sans, Hind Vadodara -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  <!-- React & Babel for direct robust standalone client-side execution -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/@babel/standalone@7.24.0/babel.min.js"></script>
+
+  <!-- Tailwind CSS CDN for styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+              950: '#022c22',
+            },
+            udhar: {
+              light: '#fef2f2',
+              DEFAULT: '#ef4444',
+              dark: '#b91c1c'
+            },
+            jama: {
+              light: '#f0fdf4',
+              DEFAULT: '#16a34a',
+              dark: '#15803d'
+            },
+            kharch: {
+              light: '#fff7ed',
+              DEFAULT: '#ea580c',
+              dark: '#c2410c'
+            }
+          },
+          fontFamily: {
+            gujarati: ['"Hind Vadodara"', '"Noto Sans Gujarati"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans Gujarati"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Hind Vadodara', 'Noto Sans Gujarati', 'Plus Jakarta Sans', sans-serif;
+      background-color: #f3f4f6;
+      color: #1f2937;
+      user-select: none;
+    }
+    .mic-pulse {
+      animation: pulse-ring 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+    @keyframes pulse-ring {
+      0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      }
+      70% {
+        transform: scale(1.06);
+        box-shadow: 0 0 0 22px rgba(16, 185, 129, 0);
+      }
+      100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+      }
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 min-h-screen text-slate-800 antialiased flex flex-col items-center">
+  <div id="root" class="w-full max-w-lg md:max-w-xl min-h-screen flex flex-col bg-slate-50 shadow-2xl relative pb-24 border-x border-slate-200">
+    <div class="flex flex-col items-center justify-center min-h-[60vh] p-6 text-center">
+      <div class="w-16 h-16 border-4 border-emerald-600 border-t-transparent rounded-full animate-spin mb-4"></div>
+      <h2 class="text-xl font-bold text-emerald-900">હિસાબ બોલ શરૂ થઈ રહ્યું છે...</h2>
+      <p class="text-slate-500 text-sm mt-1">તમારી દુકાનનો પોતાનો હિસાબી મિત્ર</p>
+    </div>
+  </div>
+
+  <!-- Data & Logic Modules -->
+  <script src="data.js"></script>
+  <script src="voice-engine.js"></script>
+  <!-- Main App Script -->
+  <script type="text/babel" src="app.js"></script>
+</body>
+</html>
